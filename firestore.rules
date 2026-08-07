@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAssessmentOwner(data) {
+      return isSignedIn() && (
+        data.uid == request.auth.uid ||
+        data.userId == request.auth.uid ||
+        data.studentId == request.auth.uid
+      );
+    }
+
+    function isRecordOwner(data) {
+      return isAssessmentOwner(data);
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /academic_progress/{semesterId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /predictions/{predictionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /prediction_history/{historyId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /notifications/{notificationId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /results/{resultId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /career_insights/{insightId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /user_performance/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /user_assessments/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /user_attempts/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /recommended_assessments/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /assessment_history/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    match /assessment_results/{resultId} {
+      allow create: if isAssessmentOwner(request.resource.data);
+      allow read, delete: if isAssessmentOwner(resource.data);
+      allow update: if isAssessmentOwner(resource.data) &&
+        isAssessmentOwner(request.resource.data);
+    }
+
+    match /assessments/{assessmentId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /results/{resultId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /predictions/{predictionId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /career_insights/{insightId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /user_performance/{docId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /user_assessments/{docId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /user_attempts/{docId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /recommended_assessments/{docId} {
+      allow create: if isRecordOwner(request.resource.data);
+      allow read, delete: if isRecordOwner(resource.data);
+      allow update: if isRecordOwner(resource.data) &&
+        isRecordOwner(request.resource.data);
+    }
+
+    match /courses/{courseId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /class_levels/{classLevelId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /subjects/{subjectId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /assessment_questions/{questionId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /events/{eventId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /performance_metrics/{metricId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /questions/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

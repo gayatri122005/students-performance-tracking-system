@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "804884054845",
+    "project_id": "sptsp-324f2",
+    "storage_bucket": "sptsp-324f2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:804884054845:android:6b219f890810f8a4887b54",
+        "android_client_info": {
+          "package_name": "com.company.sptsp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHekcpfwMx5K5BYXKo0aeIq6oNkWPD3yM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
